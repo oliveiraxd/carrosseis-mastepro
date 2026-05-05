@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell([System.IO.Directory]::GetFiles\\(\"D:\\\\Downloads\\\\novo anti\\\\carrossel ref\"\\))",
+      "PowerShell([System.IO.Directory]::GetFiles\\(\"D:\\\\Downloads\\\\novo anti\\\\carrossel modelo luã\"\\))",
+      "PowerShell(node --version 2>$null; python --version 2>$null; python3 --version 2>$null)",
+      "PowerShell(npm list *)",
+      "PowerShell(New-Item *)"
+    ]
+  }
+}

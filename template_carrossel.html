@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Template Carrossel — MasterPro</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: #d0d0d0;
+  font-family: 'Lora', Georgia, serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  padding: 40px 20px;
+}
+
+h2.slide-title {
+  color: #666;
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-family: monospace;
+  margin-bottom: 8px;
+  align-self: flex-start;
+  margin-left: calc(50% - 270px);
+}
+
+/* ── BASE SLIDE ──────────────────────────────────────────────── */
+/* 1080×1350px → escala 0.5 = 540×675px */
+.slide {
+  width: 540px;
+  height: 675px;
+  position: relative;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+/* Seta de swipe */
+.arrow {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #111;
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: 2px;
+}
+
+/* ── SLIDE 1 — CAPA ──────────────────────────────────────────── */
+.s1 {
+  background: url('estudando 1.png') center center / cover no-repeat;
+  position: relative;
+}
+
+.s1::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.55) 0%,
+    rgba(0,0,0,0.25) 40%,
+    rgba(0,0,0,0.45) 100%
+  );
+  z-index: 0;
+}
+
+.s1 > * { position: relative; z-index: 1; }
+
+.s1 .badge {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  width: 318px;
+  height: 318px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 24px 64px rgba(0,0,0,0.35), inset 0 2px 8px rgba(255,255,255,0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 36px;
+  gap: 4px;
+  z-index: 1;
+}
+
+.s1 .badge .pre  { color: #444; font-size: 18px; font-weight: 500; line-height: 1.3; }
+.s1 .badge .main { color: #111; font-size: 48px; font-weight: 700; line-height: 1; }
+.s1 .badge .sub  { color: #444; font-size: 18px; font-weight: 400; line-height: 1.3; }
+
+.s1 .handle {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Lora', serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255,255,255,0.85);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.s1 .handwritten {
+  position: absolute;
+  bottom: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Caveat', cursive;
+  font-size: 46px;
+  font-weight: 600;
+  color: #ffffff;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+  white-space: nowrap;
+  z-index: 1;
+}
+
+.s1 .arrow {
+  color: rgba(255,255,255,0.9) !important;
+}
+
+/* ── SLIDE 2 — CONTEXTO ──────────────────────────────────────── */
+.s2 {
+  background: #ffffff;
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+}
+
+.s2 .text-card {
+  background: #f5f5f5;
+  border: 1px solid #e8e8e8;
+  border-radius: 20px;
+  padding: 26px 28px;
+}
+
+.s2 .text-card p,
+.s2 > p {
+  color: #111;
+  font-size: 20px;
+  line-height: 1.55;
+}
+
+.s2 .text-card p strong,
+.s2 > p strong { font-weight: 700; }
+
+.s2 .accent-text {
+  font-family: 'Caveat', cursive;
+  font-size: 34px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* ── SLIDE 3 — CURIOSIDADE ──────────────────────────────────── */
+.s3 {
+  background: #ffffff;
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.s3 .headline {
+  color: #111;
+  font-size: 24px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.45;
+  margin-bottom: 30px;
+}
+
+.s3 .bubbles {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.bubble {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 78%;
+}
+
+.bubble.right { align-self: flex-end; flex-direction: row-reverse; }
+
+.bubble-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #e8e8e8;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+
+.bubble-text {
+  background: #f0f0f0;
+  border-radius: 16px;
+  padding: 10px 16px;
+  color: #111;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.s3 .subtext {
+  font-family: 'Caveat', cursive;
+  font-size: 30px;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+  position: absolute;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* ── SLIDE 4 — MÉTODO (DISPLAY TYPE) ─────────────────────────── */
+.s4 {
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 44px 40px;
+  text-align: center;
+  gap: 4px;
+}
+
+.s4-bg {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  opacity: 0.06;
+  pointer-events: none;
+}
+
+.s4-bg-cell {
+  background: rgba(0,0,0,0.08);
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.s4 .pill {
+  background: #111;
+  color: #fff;
+  border-radius: 20px;
+  padding: 7px 18px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 12px;
+  position: relative;
+  font-family: 'Lora', serif;
+}
+
+.s4 .big-word {
+  color: #111;
+  font-size: 68px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -1px;
+  position: relative;
+}
+
+.s4 .big-accent {
+  font-family: 'Caveat', cursive;
+  font-size: 76px;
+  font-weight: 700;
+  color: #444;
+  line-height: 1;
+  position: relative;
+}
+
+.s4 .body-text {
+  color: #111;
+  font-size: 17px;
+  line-height: 1.55;
+  margin-top: 16px;
+  position: relative;
+}
+
+.s4 .body-text u { text-decoration-color: rgba(0,0,0,0.3); }
+
+/* ── SLIDE 5 — LISTA / REGRAS ─────────────────────────────────── */
+.s5 {
+  background: #ffffff;
+  padding: 42px 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.s5 .headline {
+  color: #111;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-bottom: 28px;
+}
+
+.bullet {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.bullet-icon { font-size: 18px; flex-shrink: 0; padding-top: 2px; }
+
+.bullet-copy {
+  color: #111;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.bullet-copy strong { font-weight: 700; }
+.bullet-copy u { text-underline-offset: 2px; text-decoration-color: rgba(0,0,0,0.3); }
+
+/* ── SLIDE 6 — PROVA SOCIAL ──────────────────────────────────── */
+.s6 {
+  background: #ffffff;
+  padding: 40px 36px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.s6 .headline {
+  color: #111;
+  font-size: 22px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.45;
+  margin-bottom: 28px;
+}
+
+.s6 .headline strong { font-weight: 700; }
+
+.msg-card {
+  background: #f5f5f5;
+  border-radius: 16px;
+  padding: 20px 22px;
+  width: 100%;
+  border: 1.5px solid #e0e0e0;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+}
+
+.msg-card .sender-name {
+  color: #444;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.msg-card .quote-bar {
+  border-left: 3px solid #999;
+  padding-left: 12px;
+  color: #666;
+  font-size: 13px;
+  font-style: italic;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.msg-card .msg-text {
+  color: #111;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+/* ── SLIDE 7 — CARD / INSIGHT / CTA ─────────────────────────── */
+.s7 {
+  background: #f0f0f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 36px;
+}
+
+.white-card {
+  background: #fff;
+  border-radius: 22px;
+  padding: 34px 30px;
+  width: 100%;
+  box-shadow: 0 8px 40px rgba(0,0,0,0.10);
+}
+
+.white-card .brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.white-card .brand-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  color: #111;
+  font-weight: 700;
+}
+
+.white-card .brand-name {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111;
+}
+
+.white-card .brand-time {
+  font-size: 12px;
+  color: #999;
+  margin-left: auto;
+}
+
+.white-card .card-body {
+  color: #111;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.white-card .card-body strong { font-weight: 700; }
+.white-card .card-body u { text-underline-offset: 3px; text-decoration-color: #999; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 1 — CAPA
+     ═══════════════════════════════════════════════════════════════ -->
+<h2 class="slide-title">Slide 1 — Capa</h2>
+<div class="slide s1">
+  <div class="handle">@profluaoliveira</div>
+  <div class="badge">
+    <span class="pre">Como publiquei meu primeiro artigo</span>
+    <span class="main">A1</span>
+    <span class="sub">sem saber escrever bem</span>
+  </div>
+  <div class="handwritten">sem experiência, sem rede</div>
+  <div class="arrow">→</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 2 — CONTEXTO / HISTÓRIA
+     ═══════════════════════════════════════════════════════════════ -->
+<h2 class="slide-title">Slide 2 — Contexto</h2>
+<div class="slide s2">
+  <div class="text-card">
+    <p>Eu acreditava que publicar em A1 era coisa de quem nascia com dom 🤣<br><br>
+    Não me sentia capacitado. E acreditava que <strong>"meu trabalho não era bom o suficiente"</strong> e que <strong>"não tinha experiência"</strong>.</p>
+  </div>
+  <p>Até que um amigo olhou o artigo que eu preparava pra uma B2 e disse: <strong>"Luã, esse trabalho dá pra publicar numa A1. Só precisa de ajustes."</strong></p>
+  <div class="arrow">→</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 3 — PROVA (print das publicações)
+     ═══════════════════════════════════════════════════════════════ -->
+<h2 class="slide-title">Slide 3 — Prova</h2>
+<div class="slide s3">
+  <p class="headline">E então publicamos não 1, mas <strong>2 artigos em revistas A1 diferentes:</strong></p>
+
+  <!-- SUBSTITUA ESTE BLOCO PELO PRINT DAS PUBLICAÇÕES -->
+  <div style="
+    flex: 1;
+    margin-top: 20px;
+    background: #f5f5f5;
+    border: 2px dashed #ccc;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    font-family: monospace;
+    text-align: center;
+    line-height: 1.8;
+  ">
+    [ cole aqui o print<br>das publicações ]
+  </div>
+
+  <div class="arrow">→</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 4 — SEGREDO / MÉTODO
+     ═══════════════════════════════════════════════════════════════ -->
+<h2 class="slide-title">Slide 4 — Segredo</h2>
+<div class="slide s4">
+  <div class="s4-bg">
+    <div class="s4-bg-cell"></div><div class="s4-bg-cell"></div><div class="s4-bg-cell"></div>
+    <div class="s4-bg-cell"></div><div class="s4-bg-cell"></div><div class="s4-bg-cell"></div>
+    <div class="s4-bg-cell"></div><div class="s4-bg-cell"></div><div class="s4-bg-cell"></div>
+  </div>
+  <div class="pill">nós entendemos que o</div>
+  <div class="big-word">segredo</div>
+  <div class="big-accent">pra publicar</div>
+  <p class="body-text">é <u>adaptar um trabalho que você já tem para o padrão exato da revista</u>, sem precisar recomeçar.</p>
+  <div class="arrow">→</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 5 — O QUE FOI FEITO
+     ═══════════════════════════════════════════════════════════════ -->
+<h2 class="slide-title">Slide 5 — O que fizemos</h2>
+<div class="slide s5">
+  <p class="headline">O que a gente fez foi simples:</p>
+
+  <div class="bullet">
+    <span class="bullet-icon">➡️</span>
+    <p class="bullet-copy">Paramos de escrever o artigo pra gente e <strong>começamos a escrever para a revista</strong>, seguindo exatamente o que o editor-chefe espera ver.</p>
+  </div>
+
+  <div class="bullet">
+    <span class="bullet-icon">➡️</span>
+    <p class="bullet-copy"><strong>Adaptamos o trabalho que já tínhamos</strong> para o padrão A1, <u>sem começar do zero.</u></p>
+  </div>
+
+  <div class="bullet">
+    <span class="bullet-icon">➡️</span>
+    <p class="bullet-copy"><strong>Resultado:</strong> o artigo não foi rejeitado e <u>seguiu para avaliação de pares cega.</u></p>
+  </div>
+
+  <div class="arrow">→</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 6 — PROVA SOCIAL (print aceite do editor)
+     ═══════════════════════════════════════════════════════════════ -->
+<h2 class="slide-title">Slide 6 — Prova social</h2>
+<div class="slide s6">
+  <p class="headline">Com isso, a aprovação do artigo se tornou <strong>inevitável</strong> ⬇️</p>
+
+  <!-- SUBSTITUA ESTE BLOCO PELO PRINT DO ACEITE DO EDITOR-CHEFE -->
+  <div style="
+    flex: 1;
+    margin-top: 8px;
+    background: #f5f5f5;
+    border: 2px dashed #ccc;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #aaa;
+    font-size: 14px;
+    letter-spacing: 0.05em;
+    font-family: monospace;
+    text-align: center;
+    line-height: 1.8;
+    width: 100%;
+  ">
+    [ cole aqui o print<br>do aceite do editor-chefe ]
+  </div>
+
+  <div class="arrow">→</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 7 — INSIGHT
+     ═══════════════════════════════════════════════════════════════ -->
+<h2 class="slide-title">Slide 7 — Insight</h2>
+<div class="slide s7">
+  <div class="white-card">
+    <div class="brand-row">
+      <div class="brand-circle">L</div>
+      <span class="brand-name">Luã Oliveira</span>
+      <span class="brand-time">agora</span>
+    </div>
+    <p class="card-body">
+      Se a rejeição acontece porque o artigo <strong>não fala a língua da revista</strong>,<br><br>
+      aprender essa língua é <u>a coisa mais importante que você pode fazer</u> antes de submeter.<br><br>
+      Não é sobre escrever melhor. É sobre <strong>escrever certo — para a revista certa.</strong>
+    </p>
+  </div>
+  <div class="arrow">→</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════
+     SLIDE 8 — CTA FINAL
+     ═══════════════════════════════════════════════════════════════ -->
+<h2 class="slide-title">Slide 8 — CTA</h2>
+<div class="slide" style="background:#ffffff; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:52px;">
+  <p style="font-family:'Lora',serif; font-size:22px; color:#111; line-height:1.6; text-align:center; letter-spacing:0.03em;">
+    Eu vou te entregar o guia com o passo exato que usamos para publicar em 2 revistas A1 diferentes
+  </p>
+  <p style="font-family:'Lora',serif; font-size:20px; color:#555; line-height:1.6; text-align:center; letter-spacing:0.03em; margin-top:28px;">
+    Para receber, comenta:
+  </p>
+  <p style="font-family:'Lora',serif; font-size:52px; font-weight:700; color:#111; letter-spacing:0.08em; margin-top:16px; text-align:center;">
+    A1
+  </p>
+</div>
+
+<!-- instrução -->
+<div style="font-family:monospace; color:#888; font-size:12px; max-width:540px; line-height:1.8; padding-bottom:40px; text-align:center;">
+  Chrome → F12 → Ctrl+Shift+P → "Capture node screenshot" em cada .slide<br>
+  Dimensão real = 1080×1350px · Este template = 540×675px (50%)
+</div>
+
+</body>
+</html>
